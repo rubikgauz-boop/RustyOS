@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+/* Custom theme colors and fonts for Specialist Tool */
+@theme {
+  --font-sans: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-rusty-orange: #f27d26;
+  --color-rusty-bg: #0a0a0b;
+  --color-rusty-panel: #0d0e11;
+  --color-rusty-header: #1c1c1f;
+  --color-rusty-border: #333333;
+  --color-rusty-text: #e0e0e0;
+  --color-rusty-green: #00ff00;
+  --color-rusty-amber: #f59e0b;
+}
+
+/* Custom Web Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #0d0e11;
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #f27d26;
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #f59e0b;
+}
+
+/* Vintage CRT overlay effects */
+.crt-effect {
+  position: relative;
+}
+.crt-effect::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.05), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.05));
+  background-size: 100% 4px, 6px 100%;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.25;
+}
+
+/* Extreme Low Power Mode Filter (High contrast monochrome Amber/Rust CRT screen simulation) */
+.extreme-low-power {
+  filter: grayscale(100%) sepia(100%) hue-rotate(-20deg) saturate(250%) contrast(110%);
+  background-color: #050300 !important;
+}
+.extreme-low-power * {
+  animation-duration: 0s !important;
+  transition-duration: 0s !important;
+}
+
+/* Custom terminal scanline animation */
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+.scanline-bar {
+  animation: scanline 8s linear infinite;
+}
+
+/* Light Theme overrides for all custom hardcoded colors */
+.theme-light {
+  --color-rusty-bg: #f4f4f6;
+  --color-rusty-panel: #ffffff;
+  --color-rusty-header: #e1e1e4;
+  --color-rusty-border: #cccccc;
+  --color-rusty-text: #1a1a1c;
+  background-color: #f4f4f6 !important;
+  color: #1a1a1c !important;
+}
+
+/* Override background colors */
+.theme-light .bg-\[\#0a0a0b\], 
+.theme-light .bg-\[\#08080a\], 
+.theme-light .bg-\[\#070709\], 
+.theme-light .bg-\[\#07080a\], 
+.theme-light .bg-\[\#050506\], 
+.theme-light .bg-\[\#050507\], 
+.theme-light .bg-\[\#070809\], 
+.theme-light .bg-\[\#080809\], 
+.theme-light .bg-\[\#08090a\], 
+.theme-light .bg-\[\#090a0c\], 
+.theme-light .bg-\[\#0a0b0d\], 
+.theme-light .bg-\[\#0b0c0e\], 
+.theme-light .bg-\[\#0c0c0d\],
+.theme-light .bg-\[\#070708\],
+.theme-light .bg-[#0a0a0b], 
+.theme-light .bg-[#08080a], 
+.theme-light .bg-[#070709], 
+.theme-light .bg-[#07080a], 
+.theme-light .bg-[#050506], 
+.theme-light .bg-[#050507], 
+.theme-light .bg-[#070809], 
+.theme-light .bg-[#080809], 
+.theme-light .bg-[#08090a], 
+.theme-light .bg-[#090a0c], 
+.theme-light .bg-[#0a0b0d], 
+.theme-light .bg-[#0b0c0e], 
+.theme-light .bg-[#0c0c0d],
+.theme-light .bg-[#070708],
+.theme-light [class*="bg-[#05050"], 
+.theme-light [class*="bg-[#070"], 
+.theme-light [class*="bg-[#080"], 
+.theme-light [class*="bg-[#090"], 
+.theme-light [class*="bg-[#0a0"], 
+.theme-light [class*="bg-[#0b0"], 
+.theme-light [class*="bg-[#0c0"] { 
+  background-color: #f4f4f6 !important; 
+}
+
+.theme-light .bg-\[\#0d0e11\], 
+.theme-light .bg-\[\#0f1013\], 
+.theme-light .bg-\[\#121316\], 
+.theme-light .bg-\[\#121317\], 
+.theme-light .bg-[#0d0e11], 
+.theme-light .bg-[#0f1013], 
+.theme-light .bg-[#121316], 
+.theme-light .bg-[#121317], 
+.theme-light [class*="bg-[#0d0e11]"], 
+.theme-light [class*="bg-[#0f1013]"], 
+.theme-light [class*="bg-[#121316]"], 
+.theme-light [class*="bg-[#121317]"] { 
+  background-color: #ffffff !important; 
+}
+
+.theme-light .bg-\[\#111215\], 
+.theme-light .bg-\[\#151619\], 
+.theme-light .bg-\[\#15161a\], 
+.theme-light .bg-\[\#1a1a1e\], 
+.theme-light .bg-\[\#1a1c20\], 
+.theme-light .bg-\[\#1c1c1f\], 
+.theme-light .bg-\[\#1c1d22\], 
+.theme-light .bg-\[\#202126\], 
+.theme-light .bg-\[\#222\], 
+.theme-light .bg-\[\#2c2c30\], 
+.theme-light .bg-[#111215], 
+.theme-light .bg-[#151619], 
+.theme-light .bg-[#15161a], 
+.theme-light .bg-[#1a1a1e], 
+.theme-light .bg-[#1a1c20], 
+.theme-light .bg-[#1c1c1f], 
+.theme-light .bg-[#1c1d22], 
+.theme-light .bg-[#202126], 
+.theme-light .bg-[#222], 
+.theme-light .bg-[#2c2c30], 
+.theme-light [class*="bg-[#111215]"], 
+.theme-light [class*="bg-[#151619]"], 
+.theme-light [class*="bg-[#15161a]"], 
+.theme-light [class*="bg-[#1a1a1e]"], 
+.theme-light [class*="bg-[#1a1c20]"], 
+.theme-light [class*="bg-[#1c1c1f]"], 
+.theme-light [class*="bg-[#1c1d22]"], 
+.theme-light [class*="bg-[#202126]"], 
+.theme-light [class*="bg-[#222]"], 
+.theme-light [class*="bg-[#2c2c30]"] { 
+  background-color: #e1e1e4 !important; 
+}
+
+/* Override text colors */
+.theme-light .text-\[\#e0e0e0\],
+.theme-light .text-\[\#dcdcdc\],
+.theme-light .text-[#e0e0e0],
+.theme-light .text-[#dcdcdc],
+.theme-light [class*="text-[#e0e0e0]"],
+.theme-light [class*="text-[#dcdcdc]"] { 
+  color: #1a1a1c !important; 
+}
+.theme-light .text-slate-100 { color: #0d0d0f !important; }
+.theme-light .text-slate-200 { color: #1e293b !important; }
+.theme-light .text-slate-300 { color: #334155 !important; }
+.theme-light .text-slate-400 { color: #475569 !important; }
+.theme-light .text-white { color: #09090b !important; }
+
+/* Override border colors */
+.theme-light .border-\[\#333\], 
+.theme-light .border-\[\#333333\], 
+.theme-light .border-r-\[\#333\], 
+.theme-light .border-b-\[\#333\], 
+.theme-light .border-\[\#2d2d30\], 
+.theme-light .border-\[\#222\], 
+.theme-light .border-\[\#2a2b30\],
+.theme-light .border-[#333], 
+.theme-light .border-[#333333], 
+.theme-light .border-r-[#333], 
+.theme-light .border-b-[#333], 
+.theme-light .border-[#2d2d30], 
+.theme-light .border-[#222], 
+.theme-light .border-[#2a2b30],
+.theme-light [class*="border-[#333]"],
+.theme-light [class*="border-[#2d2d30]"],
+.theme-light [class*="border-[#222]"],
+.theme-light [class*="border-[#2a2b30]"] { 
+  border-color: #cccccc !important; 
+}
+
+.theme-light .border-white\/5 { border-color: rgba(0, 0, 0, 0.08) !important; }
+.theme-light .border-white\/10 { border-color: rgba(0, 0, 0, 0.12) !important; }
+.theme-light .border-white\/20 { border-color: rgba(0, 0, 0, 0.20) !important; }
+.theme-light .divide-\[\#222\]\/60 > * { border-color: #cccccc !important; }
+
+/* Adjust specific application element colors to fit light mode */
+.theme-light input, 
+.theme-light textarea {
+  background-color: #fcfcfd !important;
+  color: #111113 !important;
+  border-color: #b5b5ba !important;
+}
+.theme-light input::placeholder, 
+.theme-light textarea::placeholder {
+  color: #88888d !important;
+}

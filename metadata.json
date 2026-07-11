@@ -1,0 +1,6 @@
+{
+  "name": "RustyOS Rescue Simulator",
+  "description": "An interactive simulator of RustyOS - a lightweight Debian-based disaster-recovery and rescue operating system with offline maps, radio communications, and data recovery tools.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
